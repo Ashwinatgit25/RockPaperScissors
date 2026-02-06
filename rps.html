@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(to bottom, rgb(231, 22, 189), blue);
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    .content {
+        background: rgb(96, 163, 157);
+        color: black;
+        width: 400px;
+        border-radius: 15px;
+        margin: 100px auto;
+        margin-bottom: 2px;
+        padding: 30px;
+        padding-top: 10px;
+        text-align: center;
+        box-shadow: black;
+    }
+
+    h1 {
+        margin-top: 100px;
+    }
+
+    .choices img {
+        width: 80px;
+        margin: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .choices img:hover {
+        transform: scale(1.2);
+    }
+
+    #result {
+        margin-top: 40px;
+        font-size: 20px;
+    }
+
+    #score {
+        margin-top: 40px;
+        font-size: 20px;
+    }
+    .resultandscore {
+        background: rgb(96, 163, 157);
+        text-align: center;
+        color: black;
+        width: 400px;
+        border-radius: 15px;
+        margin: 100px auto;
+        margin-top: 2%;
+        padding: 30px;
+        padding-top: 10px;
+        text-align: center;
+        box-shadow: black;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    button{
+        margin-top: 5px;
+        background: red;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+</style>
+
+<body>
+    <div class="both">
+        <div class="content">
+            <h1>Rock Paper Scissors</h1>
+            <div class="choices">
+                <img src="images/rock.jpg" onclick="play('rock')">
+                <img src="images/paper.jpg" onclick="play('paper')">
+                <img src="images/scissors.jpg" onclick="play('scissors')">
+            </div>
+        </div>
+        <div class="resultandscore">
+            <p id="result"></p>
+            <p id="score">You 0 | Computer 0</p>
+            <p id="finalMessage"></p>
+            <img id="finalgif" style="width: 150px">
+            <button id="retryBtn" onclick="resetGame()" style="display:none;"> Retry
+            </button>
+        </div>
+    </div>
+    <script>
+        let userscore = 0;
+        let computerscore = 0;
+        let roundcount = 0;
+        const totalrounds = 11;
+        let gameover = false;
+
+        function play(userchoice) {
+            if (gameover) {
+                return;
+            }
+            roundcount++;
+            const choices = ['rock', 'paper', 'scissors'];
+            const computerchoice = choices[Math.floor(Math.random() * 3)];
+            let result = "";
+            if (userchoice === computerchoice) {
+                result = "It's a Draw";
+            }
+            else if ((userchoice === 'rock' && computerchoice === 'scissors') || (userchoice === 'paper' && computerchoice === 'rock') || (userchoice === 'scissors' && computerchoice === 'paper')) {
+                result = "User Wins";
+                userscore++;
+            }
+            else {
+                result = "Computer Wins ";
+                computerscore++;
+            }
+            document.getElementById("result").innerHTML = "You choice: " + userchoice + "| Computer choice: " + computerchoice + ". So " + result + ".";
+            document.getElementById("score").innerHTML = "Your Score " + userscore + " .Computer Score " + computerscore;
+
+            if (roundcount >= totalrounds) {
+                let finalText = "";
+                let gif = document.getElementById("finalgif");
+
+                if (userscore > computerscore) {
+                    finalText = "Greetings! You Won the Game!";
+                    gif.src = "images/win.gif";
+                } else if (computerscore > userscore) {
+                    finalText = "You Lose! Better Luck Next Time!";
+                    gif.src = "images/lose.gif";
+                } else {
+                    finalText = "It's a Tie Game!";
+                    gif.src = "images/tie.gif";
+                }
+
+                document.getElementById("finalMessage").innerHTML = finalText;
+                gif.style.display = "block";
+                document.getElementById("retryBtn").style.display = "inline-block";
+
+                gameover = true;
+            }
+        }
+        function resetGame() {
+            userscore = 0;
+            computerscore = 0;
+            roundcount = 0;
+            gameover = false;
+
+            document.getElementById("score").innerHTML = "You: 0 | Computer: 0";
+            document.getElementById("result").innerHTML = "Choose your move";
+            document.getElementById("finalMessage").innerHTML = "";
+
+            let gif = document.getElementById("finalgif");
+            document.getElementById("retryBtn").style.display = "none";
+            gif.src = "";
+            gif.style.display = "none";
+
+        }
+
+    </script>
+</body>
+
+</html>
